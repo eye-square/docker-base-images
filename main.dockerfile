@@ -1,6 +1,5 @@
-FROM node:22.22.1-slim
-
-ENV LERNA_VERSION=6
+# Keep in sync with nodejs in .tool-versions (Docker cannot read it)
+FROM node:26.15.0-bookworm-slim
 
 ENV NPM_CONFIG_LOGLEVEL=warn
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
@@ -30,6 +29,8 @@ RUN apt-get update &&\
     ca-certificates fonts-liberation libappindicator1 libnss3 lsb-release xdg-utils \
     xvfb x11vnc x11-xkb-utils xfonts-100dpi xfonts-75dpi xfonts-scalable x11-apps
 
-RUN yarn global add \
-    lerna@${LERNA_VERSION} \
-    && yarn cache clean
+# Node >= 25 images no longer ship yarn (corepack was removed from Node), so install the
+# yarn 1 launcher ourselves. Repos pin their actual yarn version through yarnPath.
+# The global lerna 6 was dropped: it crashes on Node 26 and no consumer calls it.
+RUN npm install -g yarn@1.22.22 \
+    && npm cache clean --force
