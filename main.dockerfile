@@ -1,5 +1,5 @@
 # Keep in sync with nodejs in .tool-versions (Docker cannot read it)
-FROM node:26.15.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 
 ENV NPM_CONFIG_LOGLEVEL=warn
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
